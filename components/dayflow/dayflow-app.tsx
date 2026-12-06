@@ -44,30 +44,49 @@ export function DayFlowApp({ initialPlanId }: { initialPlanId?: string }) {
   const visible = useMemo(() => getVisiblePlaces(state, allPlaces), [state, allPlaces]);
   const selected = allPlaces.find((place) => place.id === state.selection.placeId) ?? null;
 
-
   return (
     <div className="dayflow-app">
       <DayFlowHeader />
       <main className="dayflow-main">
-        <section className="dayflow-hero">
+        <section className="dayflow-city">
           <div>
-            <span className="dayflow-kicker">EXPLORE YOUR CITY</span>
-            <h1>What do you want to do today?</h1>
-            <p>
-              {state.location.name}, {state.location.country}
-            </p>
+            <h1>{state.location.name}, {state.location.country}</h1>
+            <p>What do you want to do today?</p>
           </div>
           {weather.data && (
             <div className="dayflow-weather">
               <strong>{Math.round(weather.data.temperatureC)}°C</strong>
               <span>{weatherLabel(weather.data.weatherCode)}</span>
               <small>
-                Feels like {Math.round(weather.data.apparentTemperatureC)}° · Wind{" "}
+                Feels like {Math.round(weather.data.apparentTemperatureC)}°, wind{" "}
                 {Math.round(weather.data.windSpeedKmh)} km/h
               </small>
             </div>
           )}
         </section>
+
+        <div className="dayflow-workspace">
+          <aside className="dayflow-filters" aria-label="Explore filters">
+            <DayFlowFilters />
+          </aside>
+
+          <section aria-label="Explore map and results" className={`dayflow-content view-${state.view.mode}`}>
+            {state.view.mode !== "list" && (
+              <div className="dayflow-map">
+                <DayFlowMap
+                  latitude={state.location.latitude}
+                  longitude={state.location.longitude}
+                  places={visible}
+                  selectedPlaceId={state.selection.placeId}
+                  onSelect={select}
+                />
+              </div>
+            )}
+            {state.view.mode !== "map" && (
+              <DayFlowPlaceList places={visible} loading={places.isLoading} />
+            )}
+          </section>
+        </div>
 
         <ActivePlanPicker
           plans={plans.plans}
@@ -81,24 +100,6 @@ export function DayFlowApp({ initialPlanId }: { initialPlanId?: string }) {
           onCreate={plans.create}
           onSave={plans.saveChanges}
         />
-        <DayFlowFilters />
-
-        <section className={`dayflow-content view-${state.view.mode}`}>
-          {state.view.mode !== "list" && (
-            <div className="dayflow-map">
-              <DayFlowMap
-                latitude={state.location.latitude}
-                longitude={state.location.longitude}
-                places={visible}
-                selectedPlaceId={state.selection.placeId}
-                onSelect={select}
-              />
-            </div>
-          )}
-          {state.view.mode !== "map" && (
-            <DayFlowPlaceList places={visible} loading={places.isLoading} />
-          )}
-        </section>
 
         <DayFlowPlan
           activePlanId={plans.active.id}

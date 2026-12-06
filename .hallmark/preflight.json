@@ -1,0 +1,10 @@
+{
+  "project": "DayFlow",
+  "scope": "app",
+  "mode": "redesign",
+  "depth": "full",
+  "routes": ["/", "/plan", "/my-trips", "/my-trips/[id]"],
+  "sources": ["app/layout.tsx:1", "components/dayflow/dayflow-app.tsx:48", "components/dayflow/dayflow-map.tsx:1", "components/dayflow/planner/dayflow-planner.tsx:133", "components/dayflow/my-trips.tsx:48", "components/dayflow/trip-details.tsx:121"],
+  "keeps": "DayFlow name, live map, data, routes and controls",
+  "introduces": "Wayfind platform tokens, map-led workspace and itinerary rows"
+}

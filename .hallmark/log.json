@@ -1,0 +1,27 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "wayfind",
+  "axes": "light/mono/cool",
+  "hero": "none",
+  "nav": "ink top bar",
+  "footer": "none",
+  "imagery": "live Leaflet map",
+  "photos": [],
+  "entry": "city workspace",
+  "fingerprint": "wayfind-platform-dayflow",
+  "sections": [
+   "Explore",
+   "Planner",
+   "My Trips",
+   "Trip details"
+  ],
+  "signature": "Live city map alongside a nearby places board",
+  "waived": [],
+  "prompt": "Redesign and audit DayFlow",
+  "date": "2026-12-06"
+ }
+]

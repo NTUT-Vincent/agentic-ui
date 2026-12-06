@@ -16,8 +16,8 @@ export function DayFlowPlan({ activePlanId, busy, dirty, onRemove }: Props) {
   return (
     <section className="dayflow-plan">
       <div className="dayflow-plan-header">
-        <strong>My plan · {places.length} places</strong>
-        <Link href={"/plan?planId=" + encodeURIComponent(activePlanId)}>Open Planner →</Link>
+        <strong>My plan: {places.length} places</strong>
+        <Link href={"/plan?planId=" + encodeURIComponent(activePlanId)}>Open Planner</Link>
       </div>
       {places.length === 0 ? <p>Add a location from Explore to get started.</p> : (
         <div className="dayflow-plan-items">

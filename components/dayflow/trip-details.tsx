@@ -42,7 +42,7 @@ function CandidatePlace({ place }: { place: SavedPlace }) {
     <div className="trip-details-candidate">
       <div>
         <strong>{place.name}</strong>
-        <span> · {place.category}</span>
+        <span>, {place.category}</span>
       </div>
       <button type="button" onClick={() => {
         if (!expanded && (status === "loading" || status === "error")) setStatus("idle");
@@ -59,7 +59,7 @@ function CandidatePlace({ place }: { place: SavedPlace }) {
               {details.address && <p>{details.address}</p>}
               {details.openingHours && <p>Hours: {details.openingHours}</p>}
               {details.website && (
-                <a href={details.website} target="_blank" rel="noreferrer">Website ↗</a>
+                <a href={details.website} target="_blank" rel="noreferrer">Website</a>
               )}
               {!details.address && !details.openingHours && !details.website && (
                 <p>No additional details are currently available.</p>
@@ -123,7 +123,7 @@ export function TripDetails({ tripId }: { tripId: string }) {
       <DayFlowHeader />
 
       <main className="trip-details-shell">
-        <Link href="/my-trips" className="planner-back">← My Trips</Link>
+        <Link href="/my-trips" className="planner-back">My Trips</Link>
 
         {status === "loading" && (
           <section className="my-trips-empty" role="status">Loading Plan…</section>
@@ -150,7 +150,6 @@ export function TripDetails({ tripId }: { tripId: string }) {
         {status === "ready" && trip && (
           <>
             <header className="trip-details-header">
-              <span className="dayflow-kicker">SAVED PLAN</span>
               <h1>{trip.title}</h1>
               <p>{trip.location.name}, {trip.location.country}</p>
               <div className="trip-details-meta">
@@ -164,7 +163,7 @@ export function TripDetails({ tripId }: { tripId: string }) {
               )}
               <div className="trip-details-actions">
                 <Link className="dayflow-primary" href={"/plan?planId=" + encodeURIComponent(trip.id)}>
-                  Edit Plan →
+                  Edit Plan
                 </Link>
                 <Link className="dayflow-trips-link" href={"/?planId=" + encodeURIComponent(trip.id)}>
                   Explore & add more places
@@ -172,49 +171,52 @@ export function TripDetails({ tripId }: { tripId: string }) {
               </div>
             </header>
 
-            <section className="trip-details-candidates">
-              <h2>Places in this Plan ({trip.places.length})</h2>
-              {trip.places.length === 0 ? (
-                <p>No places yet. Explore the city to add some.</p>
-              ) : (
-                trip.places.map((place) => <CandidatePlace key={place.id} place={place} />)
+            <div className="trip-details-layout">
+              <section className="trip-details-candidates">
+                <h2>Places in this Plan ({trip.places.length})</h2>
+                {trip.places.length === 0 ? (
+                  <p>No places yet. Explore the city to add some.</p>
+                ) : (
+                  trip.places.map((place) => <CandidatePlace key={place.id} place={place} />)
+                )}
+              </section>
+
+              {trip.itinerary.length > 0 && (
+                <section className="planner-result">
+                  {trip.itinerary.map((day) => (
+                    <article className="planner-day" key={day.day}>
+                      <header>
+                        <strong>Day {day.day}</strong>
+                        {day.date && <span>{day.date}</span>}
+                      </header>
+                      <div className="planner-timeline">
+                        {day.items.map((item) => (
+                          <div className="planner-stop" key={item.id}>
+                            <div className="planner-time">
+                              <strong>{item.startTime}</strong>
+                              <span>{item.endTime}</span>
+                            </div>
+                            <div className="planner-dot" />
+                            <div className="planner-stop-card">
+                              <strong>{getPlaceName(item.placeId)}</strong>
+                              {item.note && <p>{item.note}</p>}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </article>
+                  ))}
+                </section>
               )}
-            </section>
 
-            {trip.itinerary.length > 0 && (
-              <section className="planner-result">
-                {trip.itinerary.map((day) => (
-                  <article className="planner-day" key={day.day}>
-                    <header>
-                      <strong>Day {day.day}</strong>
-                      {day.date && <span>{day.date}</span>}
-                    </header>
-                    <div className="planner-timeline">
-                      {day.items.map((item) => (
-                        <div className="planner-stop" key={item.id}>
-                          <div className="planner-time">
-                            <strong>{item.startTime}</strong>
-                            <span>{item.endTime}</span>
-                          </div>
-                          <div className="planner-dot" />
-                          <div className="planner-stop-card">
-                            <strong>{getPlaceName(item.placeId)}</strong>
-                            {item.note && <p>{item.note}</p>}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </article>
-                ))}
-              </section>
-            )}
+              {trip.itinerary.length === 0 && (
+                <section className="my-trips-empty">
+                  <h2>No itinerary yet</h2>
+                  <p>Open Planner to generate a day-by-day schedule using your places.</p>
+                </section>
+              )}
 
-            {trip.itinerary.length === 0 && (
-              <section className="my-trips-empty">
-                <h2>No itinerary yet</h2>
-                <p>Open Planner to generate a day-by-day schedule using your places.</p>
-              </section>
-            )}
+            </div>
 
             {trip.planner.note && (
               <section className="trip-details-notes">

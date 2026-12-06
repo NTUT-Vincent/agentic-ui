@@ -548,7 +548,7 @@ export function DayFlowChat() {
           <strong>✦ DayFlow</strong>
           <small>
             {status === "running" && runState.step > 0
-              ? `Executing · step ${runState.step}/${runState.maxSteps}`
+              ? `Executing, step ${runState.step}/${runState.maxSteps}`
               : "City Copilot"}
           </small>
         </div>
@@ -602,10 +602,11 @@ export function DayFlowChat() {
         <input
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          placeholder="Ask DayFlow..."
+          aria-label="Message DayFlow"
+          placeholder="Ask DayFlow…"
         />
         <button type="submit" disabled={status === "running"}>
-          ↑
+          Send
         </button>
       </form>
     </aside>

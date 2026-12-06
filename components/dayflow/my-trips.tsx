@@ -50,8 +50,7 @@ export function MyTrips() {
       <DayFlowHeader />
       <main className="my-trips-shell">
         <header className="my-trips-header">
-          <Link href="/" className="planner-back">← Back to explore</Link>
-          <span className="dayflow-kicker">YOUR SAVED PLANS</span>
+          <Link href="/" className="planner-back">Back to Explore</Link>
           <h1>My Trips</h1>
           <p>Collect places and plan itineraries at your own pace.</p>
         </header>
@@ -78,7 +77,7 @@ export function MyTrips() {
           <section className="my-trips-empty">
             <h2>No plans saved yet</h2>
             <p>Create a Plan in Explore, then add places to it.</p>
-            <Link className="dayflow-primary my-trips-link" href="/">Explore Plans →</Link>
+            <Link className="dayflow-primary my-trips-link" href="/">Explore Plans</Link>
           </section>
         )}
 
@@ -92,9 +91,8 @@ export function MyTrips() {
                   className="my-trips-card my-trips-card-link"
                   key={trip.id}
                 >
-                  <span className="dayflow-kicker">{trip.city}, {trip.country}</span>
-                  <h2>{trip.title}</h2>
-                  <p>{trip.days} {trip.days === 1 ? "day" : "days"} · {trip.placeCount} {trip.placeCount === 1 ? "place" : "places"}</p>
+                  <div><h2>{trip.title}</h2><span>{trip.city}, {trip.country}</span></div>
+                  <p>{trip.days} {trip.days === 1 ? "day" : "days"}, {trip.placeCount} {trip.placeCount === 1 ? "place" : "places"}</p>
                   <time dateTime={trip.updatedAt}>
                     Updated {new Date(trip.updatedAt).toLocaleDateString(undefined, {
                       year: "numeric",
@@ -103,7 +101,7 @@ export function MyTrips() {
                     })}
                   </time>
                   <span className="my-trips-card-action">
-                    View Plan →
+                    View Plan
                   </span>
                 </Link>
               ))}

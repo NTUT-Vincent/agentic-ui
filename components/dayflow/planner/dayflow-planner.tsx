@@ -136,10 +136,10 @@ export function DayFlowPlanner({ initialPlanId }: { initialPlanId?: string }) {
       <main className="planner-shell">
         <header className="planner-header">
           <div>
-            <Link href="/" className="planner-back">← Back to explore</Link>
-            <span className="dayflow-kicker">DAYFLOW PLANNER</span>
-            <h1>Turn saved places into a real itinerary.</h1>
-            <p>{state.location.name}, {state.location.country} · {state.plan.places.length} saved places</p>
+            <Link href="/" className="planner-back">Back to Explore</Link>
+            <h1>DayFlow Planner</h1>
+            <p>Turn saved places into a real itinerary.</p>
+            <p>{state.location.name}, {state.location.country} / {state.plan.places.length} saved places</p>
           </div>
           <div className="planner-header-actions">
             <div className="planner-action-buttons">
@@ -163,34 +163,33 @@ export function DayFlowPlanner({ initialPlanId }: { initialPlanId?: string }) {
           </div>
         </header>
 
-        <ActivePlanPicker
-          plans={plans.plans}
-          selectedId={plans.active.id}
-          dirty={plans.active.dirty}
-          busy={plans.busy}
-          loading={plans.loading}
-          unauthorized={plans.unauthorized}
-          error={plans.error}
-          onSelect={plans.load}
-          onCreate={plans.create}
-          onSave={plans.saveChanges}
-        />
-        <label className="planner-plan-title">
-          Plan name
-          <input value={title ?? ""} maxLength={120}
-            disabled={!plans.active.id || plans.busy || plans.loading ||
-              plans.agentStatus === "running"}
-            onChange={(event) => setTitle(event.target.value)} />
-        </label>
-
         <div className="planner-layout">
-          <div>
+          <div className="planner-sidebar">
+            <ActivePlanPicker
+              plans={plans.plans}
+              selectedId={plans.active.id}
+              dirty={plans.active.dirty}
+              busy={plans.busy}
+              loading={plans.loading}
+              unauthorized={plans.unauthorized}
+              error={plans.error}
+              onSelect={plans.load}
+              onCreate={plans.create}
+              onSave={plans.saveChanges}
+            />
+            <label className="planner-plan-title">
+              Plan name
+              <input value={title ?? ""} maxLength={120}
+                disabled={!plans.active.id || plans.busy || plans.loading ||
+                  plans.agentStatus === "running"}
+                onChange={(event) => setTitle(event.target.value)} />
+            </label>
+
             <PlanForm />
 
             <section className="planner-card planner-places">
               <div className="planner-card-heading">
                 <div>
-                  <span className="dayflow-kicker">CANDIDATES</span>
                   <h2>Places to work with</h2>
                 </div>
               </div>
@@ -209,7 +208,7 @@ export function DayFlowPlanner({ initialPlanId }: { initialPlanId?: string }) {
                           {details?.openingHours && <span>Hours: {details.openingHours}</span>}
                           {details?.website && (
                             <a href={details.website} target="_blank" rel="noreferrer">
-                              Website ↗
+                              Website
                             </a>
                           )}
                         </div>

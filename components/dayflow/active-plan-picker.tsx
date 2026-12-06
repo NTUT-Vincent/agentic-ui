@@ -27,8 +27,8 @@ export function ActivePlanPicker(props: Props) {
   return (
     <section className="dayflow-active-plan">
       <div className="dayflow-active-plan-heading">
-        <span className="dayflow-kicker">ACTIVE PLAN</span>
-        {props.dirty && <span className="dayflow-unsaved">● Unsaved changes</span>}
+        <h2>Active plan</h2>
+        {props.dirty && <span className="dayflow-unsaved">Unsaved changes</span>}
       </div>
       {props.unauthorized ? (
         <p>Sign in with Google to create and edit Plans.</p>
@@ -48,7 +48,7 @@ export function ActivePlanPicker(props: Props) {
             <button type="button" disabled={disabled} onClick={() => setCreating((s) => !s)}>
               + New Plan
             </button>
-            {props.selectedId && <Link href={"/plan?planId=" + encodeURIComponent(props.selectedId)}>Planner →</Link>}
+            {props.selectedId && <Link href={"/plan?planId=" + encodeURIComponent(props.selectedId)}>Planner</Link>}
             {props.dirty && (
               <button type="button" disabled={disabled}
                 onClick={() => void props.onSave()}>Save Changes</button>

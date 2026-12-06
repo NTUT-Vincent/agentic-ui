@@ -15,7 +15,7 @@ export function PlanForm() {
   return (
     <section className="planner-card planner-form">
       <div className="planner-card-heading">
-        <span className="dayflow-kicker">TRIP SETTINGS</span>
+        <h2>Trip settings</h2>
       </div>
 
       <div className="planner-grid">
@@ -50,7 +50,7 @@ export function PlanForm() {
         <span>Pace</span>
         <div className="planner-segmented">
           {(["relaxed", "balanced", "packed"] as PlanPace[]).map((pace) => (
-            <button key={pace} className={planner.pace === pace ? "active" : ""} onClick={() => setPace(pace)}>
+            <button key={pace} className={planner.pace === pace ? "active" : ""} aria-pressed={planner.pace === pace} onClick={() => setPace(pace)}>
               {pace}
             </button>
           ))}

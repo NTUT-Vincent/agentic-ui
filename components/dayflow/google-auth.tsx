@@ -12,7 +12,7 @@ function GoogleAuthContent() {
   const { data: session, status } = useSession();
 
   if (status === "loading") {
-    return <div className="dayflow-auth">Loading...</div>;
+    return <div className="dayflow-auth">Loading…</div>;
   }
 
   if (!session?.user) {

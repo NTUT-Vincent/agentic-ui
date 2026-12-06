@@ -22,9 +22,9 @@ export function DayFlowPlaceDetail({ place, busy, hasActivePlan, dirty, onAdd }:
       <button className="dayflow-detail-close" onClick={() => select(null)} aria-label="Close">×</button>
       <span>{CATEGORY_LABELS[place.category]}</span>
       <h2>{place.name}</h2>
-      <p>{place.distanceMeters} m away · {place.environment}</p>
+      <p>{place.distanceMeters} m away, {place.environment}</p>
       {place.openingHours && <p>Hours: {place.openingHours}</p>}
-      {place.website && <a href={place.website} target="_blank" rel="noreferrer">Website ↗</a>}
+      {place.website && <a href={place.website} target="_blank" rel="noreferrer">Website</a>}
       <button className="dayflow-primary"
         onClick={() => void onAdd(place)}
         disabled={added || busy || !hasActivePlan || dirty}>
